@@ -1,0 +1,211 @@
+@if (post(); as p) {
+  <!-- breadcrumb -->
+  <div class="container">
+    <div class="bread-crumb flex-w p-l-25 p-r-15 p-t-30 p-lr-0-lg">
+      <a routerLink="/" class="stext-109 cl8 hov-cl1 trans-04">
+        Home
+        <i class="fa fa-angle-right m-l-9 m-r-10" aria-hidden="true"></i>
+      </a>
+
+      <a routerLink="/blog" class="stext-109 cl8 hov-cl1 trans-04">
+        Blog
+        <i class="fa fa-angle-right m-l-9 m-r-10" aria-hidden="true"></i>
+      </a>
+
+      <span class="stext-109 cl4">{{ p.title }}</span>
+    </div>
+  </div>
+
+  <!-- Content page -->
+  <section class="bg0 p-t-52 p-b-20">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-8 col-lg-9 p-b-80">
+          <div class="p-r-45 p-r-0-lg">
+            <div class="wrap-pic-w how-pos5-parent">
+              <img [src]="p.image" [alt]="p.title" />
+
+              <div class="flex-col-c-m size-123 bg9 how-pos5">
+                <span class="ltext-107 cl2 txt-center">{{ p.day }}</span>
+                <span class="stext-109 cl3 txt-center">{{ p.monthYear }}</span>
+              </div>
+            </div>
+
+            <div class="p-t-32">
+              <span class="flex-w flex-m stext-111 cl2 p-b-19">
+                <span>
+                  <span class="cl4">By</span> {{ p.author }}
+                  <span class="cl12 m-l-4 m-r-6">|</span>
+                </span>
+                <span>
+                  {{ p.day }} {{ p.monthYear }}
+                  <span class="cl12 m-l-4 m-r-6">|</span>
+                </span>
+                <span>
+                  {{ p.categories.join(', ') }}
+                  <span class="cl12 m-l-4 m-r-6">|</span>
+                </span>
+                <span>{{ comments().length }} Comments</span>
+              </span>
+
+              <h4 class="ltext-109 cl2 p-b-28">{{ p.title }}</h4>
+
+              @for (para of p.paragraphs; track para) {
+                <p class="stext-117 cl6 p-b-26">{{ para }}</p>
+              }
+            </div>
+
+            <div class="flex-w flex-t p-t-16">
+              <span class="size-216 stext-116 cl8 p-t-4">Tags</span>
+
+              <div class="flex-w size-217">
+                @for (tag of p.tags; track tag) {
+                  <span class="flex-c-m stext-107 cl6 size-301 bor7 p-lr-15 trans-04 m-r-5 m-b-5">
+                    {{ tag }}
+                  </span>
+                }
+              </div>
+            </div>
+
+            <!-- Existing Comments -->
+            <div class="p-t-40">
+              <h5 class="mtext-113 cl2 p-b-20">Comments ({{ comments().length }})</h5>
+
+              @for (c of comments(); track c.id) {
+                <div class="flex-w flex-t p-b-25">
+                  <div class="wrap-pic-s size-109 bor0 of-hidden m-r-18 m-t-6">
+                    <img src="images/avatar-01.jpg" alt="Avatar" />
+                  </div>
+
+                  <div class="size-207">
+                    <div class="flex-w flex-sb-m p-b-6">
+                      <span class="mtext-107 cl2">{{ c.author }}</span>
+                      <span class="stext-109 cl8">{{ c.date }}</span>
+                    </div>
+                    <p class="stext-102 cl6">{{ c.content }}</p>
+                  </div>
+                </div>
+              }
+            </div>
+
+            <!-- Leave a comment -->
+            <div class="p-t-30">
+              <h5 class="mtext-113 cl2 p-b-12">Leave a Comment</h5>
+              <p class="stext-107 cl6 p-b-40">
+                Your email address will not be published. Required fields are marked *
+              </p>
+
+              <form (ngSubmit)="submitComment()">
+                <div class="bor19 m-b-20">
+                  <textarea
+                    class="stext-111 cl2 plh3 size-124 p-lr-18 p-tb-15"
+                    name="cmt"
+                    placeholder="Comment..."
+                    [ngModel]="commentContent()"
+                    (ngModelChange)="commentContent.set($event)"
+                  ></textarea>
+                </div>
+
+                <div class="bor19 size-218 m-b-20">
+                  <input
+                    class="stext-111 cl2 plh3 size-116 p-lr-18"
+                    type="text"
+                    name="name"
+                    placeholder="Name *"
+                    [ngModel]="commentName()"
+                    (ngModelChange)="commentName.set($event)"
+                  />
+                </div>
+
+                <div class="bor19 size-218 m-b-20">
+                  <input
+                    class="stext-111 cl2 plh3 size-116 p-lr-18"
+                    type="email"
+                    name="email"
+                    placeholder="Email *"
+                    [ngModel]="commentEmail()"
+                    (ngModelChange)="commentEmail.set($event)"
+                  />
+                </div>
+
+                <div class="bor19 size-218 m-b-30">
+                  <input
+                    class="stext-111 cl2 plh3 size-116 p-lr-18"
+                    type="text"
+                    name="web"
+                    placeholder="Website"
+                    [ngModel]="commentWebsite()"
+                    (ngModelChange)="commentWebsite.set($event)"
+                  />
+                </div>
+
+                @if (commentError()) {
+                  <span class="field-error p-b-15">{{ commentError() }}</span>
+                }
+
+                <button
+                  type="submit"
+                  class="flex-c-m stext-101 cl0 size-125 bg3 bor2 hov-btn3 p-lr-15 trans-04 border-0"
+                >
+                  Post Comment
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4 col-lg-3 p-b-80">
+          <div class="side-menu">
+            <div class="p-t-10">
+              <h4 class="mtext-112 cl2 p-b-33">Featured Products</h4>
+
+              <ul>
+                @for (prod of featuredProducts(); track prod.id) {
+                  <li class="flex-w flex-t p-b-30">
+                    <a [routerLink]="['/product', prod.id]" class="wrao-pic-w size-214 hov-ovelay1 m-r-20">
+                      <img [src]="prod.image" [alt]="prod.name" style="width: 90px; height: 110px; object-fit: cover;" />
+                    </a>
+
+                    <div class="size-215 flex-col-t p-t-8">
+                      <a [routerLink]="['/product', prod.id]" class="stext-116 cl8 hov-cl1 trans-04">
+                        {{ prod.name }}
+                      </a>
+                      <span class="stext-116 cl6 p-t-20">${{ prod.price.toFixed(2) }}</span>
+                    </div>
+                  </li>
+                }
+              </ul>
+            </div>
+
+            <div class="p-t-40">
+              <h4 class="mtext-112 cl2 p-b-27">Tags</h4>
+
+              <div class="flex-w m-r--5">
+                @for (t of tags; track t) {
+                  <a
+                    routerLink="/blog"
+                    class="flex-c-m stext-107 cl6 size-301 bor7 p-lr-15 hov-tag1 trans-04 m-r-5 m-b-5"
+                  >
+                    {{ t }}
+                  </a>
+                }
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+}
+@else {
+  <section class="bg0 p-t-90 p-b-100">
+    <div class="container txt-center">
+      <i class="zmdi zmdi-file-text cl6" style="font-size: 48px;" aria-hidden="true"></i>
+      <h2 class="mtext-109 cl2 p-t-20 p-b-10">Article not found</h2>
+      <p class="stext-102 cl6 p-b-25">This article may have been removed or the link is incorrect.</p>
+      <a routerLink="/blog" class="flex-c-m stext-101 cl0 size-116 bg1 bor14 hov-btn1 p-lr-25 trans-04 m-lr-auto" style="max-width: 220px;">
+        Back to the blog
+      </a>
+    </div>
+  </section>
+}

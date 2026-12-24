@@ -1,0 +1,171 @@
+<!-- Title page -->
+<section class="bg-img1 txt-center p-lr-15 p-tb-92" style="background-image: url('images/bg-02.jpg');">
+  <h2 class="ltext-105 cl0 txt-center">Blog</h2>
+</section>
+
+<!-- Content page -->
+<section class="bg0 p-t-62 p-b-60">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-8 col-lg-9 p-b-80">
+        <div class="p-r-45 p-r-0-lg">
+          @if (filteredPosts().length === 0) {
+            <div class="empty-state">
+              <i class="zmdi zmdi-file-text"></i>
+              <h4 class="mtext-105 cl2 p-b-10">No articles found</h4>
+              <p class="stext-102 cl6 p-b-20">Try clearing your filters or searching another keyword.</p>
+              <button
+                type="button"
+                class="flex-c-m stext-101 cl0 size-103 bg1 bor1 hov-btn1 p-lr-15 trans-04 m-lr-auto border-0"
+                (click)="clearFilters()"
+              >
+                Show All Posts
+              </button>
+            </div>
+          } @else {
+            @for (post of filteredPosts(); track post.id) {
+              <div class="p-b-63">
+                <a [routerLink]="['/blog', post.id]" class="hov-img0 how-pos5-parent dis-block">
+                  <img [src]="post.image" [alt]="post.title" />
+
+                  <div class="flex-col-c-m size-123 bg9 how-pos5">
+                    <span class="ltext-107 cl2 txt-center">{{ post.day }}</span>
+                    <span class="stext-109 cl3 txt-center">{{ post.monthYear }}</span>
+                  </div>
+                </a>
+
+                <div class="p-t-32">
+                  <h4 class="p-b-15">
+                    <a [routerLink]="['/blog', post.id]" class="ltext-108 cl2 hov-cl1 trans-04">
+                      {{ post.title }}
+                    </a>
+                  </h4>
+
+                  <p class="stext-117 cl6">{{ post.excerpt }}</p>
+
+                  <div class="flex-w flex-sb-m p-t-18">
+                    <span class="flex-w flex-m stext-111 cl2 p-r-30 m-tb-10">
+                      <span>
+                        <span class="cl4">By</span> {{ post.author }}
+                        <span class="cl12 m-l-4 m-r-6">|</span>
+                      </span>
+
+                      <span>
+                        {{ post.categories.join(', ') }}
+                        <span class="cl12 m-l-4 m-r-6">|</span>
+                      </span>
+
+                      <span>{{ blogService.getComments(post.id).length }} Comments</span>
+                    </span>
+
+                    <a [routerLink]="['/blog', post.id]" class="stext-101 cl2 hov-cl1 trans-04 m-tb-10">
+                      Continue Reading
+                      <i class="fa fa-long-arrow-right m-l-9"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            }
+          }
+        </div>
+      </div>
+
+      <div class="col-md-4 col-lg-3 p-b-80">
+        <div class="side-menu">
+          <div class="bor17 of-hidden pos-relative">
+            <input
+              class="stext-103 cl2 plh4 size-116 p-l-28 p-r-55"
+              type="text"
+              name="search"
+              placeholder="Search articles..."
+              [ngModel]="search()"
+              (ngModelChange)="search.set($event)"
+            />
+
+            <span class="flex-c-m size-122 ab-t-r fs-18 cl4">
+              <i class="zmdi zmdi-search"></i>
+            </span>
+          </div>
+
+          <div class="p-t-55">
+            <h4 class="mtext-112 cl2 p-b-33">Categories</h4>
+
+            <ul>
+              @for (cat of categories; track cat) {
+                <li class="bor18">
+                  <button
+                    type="button"
+                    class="dis-block stext-115 cl6 hov-cl1 trans-04 p-tb-8 p-lr-4 w-full txt-left bg-none border-0"
+                    [class.filter-link-active]="selectedCategory() === cat"
+                    (click)="setCategory(cat)"
+                  >
+                    {{ cat }}
+                  </button>
+                </li>
+              }
+            </ul>
+          </div>
+
+          <div class="p-t-65">
+            <h4 class="mtext-112 cl2 p-b-33">Featured Products</h4>
+
+            <ul>
+              @for (prod of featuredProducts(); track prod.id) {
+                <li class="flex-w flex-t p-b-30">
+                  <a [routerLink]="['/product', prod.id]" class="wrao-pic-w size-214 hov-ovelay1 m-r-20">
+                    <img [src]="prod.image" [alt]="prod.name" style="width: 90px; height: 110px; object-fit: cover;" />
+                  </a>
+
+                  <div class="size-215 flex-col-t p-t-8">
+                    <a [routerLink]="['/product', prod.id]" class="stext-116 cl8 hov-cl1 trans-04">
+                      {{ prod.name }}
+                    </a>
+
+                    <span class="stext-116 cl6 p-t-20">${{ prod.price.toFixed(2) }}</span>
+                  </div>
+                </li>
+              }
+            </ul>
+          </div>
+
+          <div class="p-t-55">
+            <h4 class="mtext-112 cl2 p-b-20">Archive</h4>
+
+            <ul>
+              @for (arch of archives; track arch.label) {
+                <li class="p-b-7">
+                  <button
+                    type="button"
+                    class="flex-w flex-sb-m stext-115 cl6 hov-cl1 trans-04 p-tb-2 w-full bg-none border-0"
+                    [class.filter-link-active]="selectedArchive() === arch.label"
+                    (click)="setArchive(arch.label)"
+                  >
+                    <span>{{ arch.label }}</span>
+                    <span>({{ arch.count }})</span>
+                  </button>
+                </li>
+              }
+            </ul>
+          </div>
+
+          <div class="p-t-50">
+            <h4 class="mtext-112 cl2 p-b-27">Tags</h4>
+
+            <div class="flex-w m-r--5">
+              @for (t of tags; track t) {
+                <button
+                  type="button"
+                  class="flex-c-m stext-107 cl6 size-301 bor7 p-lr-15 hov-tag1 trans-04 m-r-5 m-b-5 bg-none"
+                  [class.tag-active]="selectedTag() === t"
+                  (click)="setTag(t)"
+                >
+                  {{ t }}
+                </button>
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

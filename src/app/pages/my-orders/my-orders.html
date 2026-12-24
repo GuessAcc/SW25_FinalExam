@@ -1,0 +1,84 @@
+<!-- breadcrumb -->
+<div class="container">
+  <div class="bread-crumb flex-w p-l-25 p-r-15 p-t-30 p-lr-0-lg">
+    <a routerLink="/" class="stext-109 cl8 hov-cl1 trans-04">
+      Home
+      <i class="fa fa-angle-right m-l-9 m-r-10" aria-hidden="true"></i>
+    </a>
+    <span class="stext-109 cl4">My Orders</span>
+  </div>
+</div>
+
+<section class="bg0 p-t-50 p-b-90">
+  <div class="container">
+    <div class="flex-w flex-sb-m p-b-30">
+      <div>
+        <h3 class="mtext-111 cl2">My Order History</h3>
+        <p class="stext-102 cl6 p-t-4">
+          Signed in as <strong>{{ auth.user()?.fullName }}</strong> ({{ auth.user()?.email }})
+        </p>
+      </div>
+      <a routerLink="/product" class="flex-c-m stext-101 cl0 size-107 bg3 bor2 hov-btn3 p-lr-20 trans-04">
+        Continue Shopping
+      </a>
+    </div>
+
+    @if (loading()) {
+      <div class="bor10 p-tb-50 txt-center stext-102 cl6">Loading your orders...</div>
+    } @else if (error()) {
+      <div class="auth-alert">{{ error() }}</div>
+    } @else if (orders().length === 0) {
+      <div class="bor10 p-tb-60 p-lr-30 txt-center">
+        <i class="zmdi zmdi-shopping-basket cl6" style="font-size: 48px;"></i>
+        <h4 class="mtext-108 cl2 p-t-15 p-b-8">No orders yet</h4>
+        <p class="stext-102 cl6 p-b-25">When you place an order, it will appear here.</p>
+        <a
+          routerLink="/product"
+          class="flex-c-m stext-101 cl0 size-116 bg1 bor14 hov-btn1 p-lr-25 trans-04 m-lr-auto"
+          style="max-width: 220px;"
+        >
+          Browse Products
+        </a>
+      </div>
+    } @else {
+      <div class="orders-stack">
+        @for (order of orders(); track order.orderNumber) {
+          <div class="bor10 p-lr-30 p-tb-25 m-b-20">
+            <div class="flex-w flex-sb-m p-b-15 bor12">
+              <div>
+                <span class="mtext-106 cl2">Order <strong>{{ order.orderNumber }}</strong></span>
+                <span class="stext-111 cl6 m-l-15">{{ order.createdAt | date:'medium' }}</span>
+              </div>
+              <span class="order-status-badge" [ngClass]="'status-' + order.status.toLowerCase()">
+                {{ order.status }}
+              </span>
+            </div>
+
+            <div class="p-t-15 p-b-10">
+              @for (item of order.items; track $index) {
+                <div class="flex-w flex-sb-m p-tb-6 stext-102 cl3">
+                  <span>
+                    {{ item.qty }}x {{ item.name }}
+                    @if (item.size || item.color) {
+                      <span class="cl6">({{ item.size }}{{ item.size && item.color ? ', ' : '' }}{{ item.color }})</span>
+                    }
+                  </span>
+                  <span>${{ (item.price * item.qty).toFixed(2) }}</span>
+                </div>
+              }
+            </div>
+
+            <div class="flex-w flex-sb-m p-t-12 bor12" style="border-bottom: 0;">
+              <span class="stext-111 cl6">
+                Payment: {{ formatPayment(order.paymentMethod) }} &bull; Ship to: {{ order.address }}, {{ order.city }}
+              </span>
+              <span class="mtext-106 cl2">
+                Total: <strong>${{ order.total.toFixed(2) }}</strong>
+              </span>
+            </div>
+          </div>
+        }
+      </div>
+    }
+  </div>
+</section>

@@ -1,0 +1,164 @@
+@if (ui.quickViewProduct(); as product) {
+  <div class="wrap-modal1 show-modal1 p-t-60 p-b-20">
+    <div class="overlay-modal1" (click)="ui.closeQuickView()"></div>
+
+    <div class="container">
+      <div class="bg0 p-t-60 p-b-30 p-lr-15-lg how-pos3-parent">
+        <button
+          type="button"
+          class="how-pos3 hov3 trans-04 bg-none border-0"
+          aria-label="Close quick view"
+          (click)="ui.closeQuickView()"
+        >
+          <img src="images/icons/icon-close.png" alt="CLOSE" />
+        </button>
+
+        <div class="row">
+          <div class="col-md-6 col-lg-7 p-b-30">
+            <div class="p-l-25 p-r-30 p-lr-0-lg">
+              <div class="flex-sb flex-w">
+                <div class="gallery-thumbs">
+                  @for (img of product.gallery; track img) {
+                    <button
+                      type="button"
+                      class="gallery-thumb-btn"
+                      [class.active]="activeImage() === img"
+                      (click)="selectImage(img)"
+                    >
+                      <img [src]="img" [alt]="product.name" />
+                    </button>
+                  }
+                </div>
+
+                <div class="gallery-main">
+                  <div class="wrap-pic-w pos-relative">
+                    <img [src]="activeImage() || product.image" [alt]="product.name" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-5 p-b-30">
+            <div class="p-r-50 p-t-5 p-lr-0-lg">
+              <h4 class="mtext-105 cl2 p-b-14">
+                {{ product.name }}
+              </h4>
+
+              <span class="mtext-106 cl2">
+                ${{ product.price.toFixed(2) }}
+              </span>
+
+              <p class="stext-102 cl3 p-t-23">
+                {{ product.shortDescription }}
+              </p>
+
+              <div class="p-t-33">
+                <div class="flex-w flex-r-m p-b-10">
+                  <div class="size-203 flex-c-m respon6">Size</div>
+
+                  <div class="size-204 respon6-next">
+                    <div class="rs1-select2 bor8 bg0">
+                      <select
+                        class="coza-select"
+                        name="size"
+                        [ngModel]="selectedSize()"
+                        (ngModelChange)="selectedSize.set($event)"
+                      >
+                        <option value="">Choose an option</option>
+                        @for (size of product.sizes; track size) {
+                          <option [value]="size">{{ size }}</option>
+                        }
+                      </select>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="flex-w flex-r-m p-b-10">
+                  <div class="size-203 flex-c-m respon6">Color</div>
+
+                  <div class="size-204 respon6-next">
+                    <div class="rs1-select2 bor8 bg0">
+                      <select
+                        class="coza-select"
+                        name="color"
+                        [ngModel]="selectedColor()"
+                        (ngModelChange)="selectedColor.set($event)"
+                      >
+                        <option value="">Choose an option</option>
+                        @for (color of product.colors; track color) {
+                          <option [value]="color">{{ color }}</option>
+                        }
+                      </select>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="flex-w flex-r-m p-b-10">
+                  <div class="size-204 flex-w flex-m respon6-next">
+                    <div class="wrap-num-product flex-w m-r-20 m-tb-10">
+                      <button
+                        type="button"
+                        class="btn-num-product-down cl8 hov-btn3 trans-04 flex-c-m bg-none border-0"
+                        aria-label="Decrease quantity"
+                        (click)="decreaseQty()"
+                      >
+                        <i class="fs-16 zmdi zmdi-minus"></i>
+                      </button>
+
+                      <input
+                        class="mtext-104 cl3 txt-center num-product"
+                        type="number"
+                        min="1"
+                        max="99"
+                        [ngModel]="qty()"
+                        (ngModelChange)="onQtyInput($event)"
+                      />
+
+                      <button
+                        type="button"
+                        class="btn-num-product-up cl8 hov-btn3 trans-04 flex-c-m bg-none border-0"
+                        aria-label="Increase quantity"
+                        (click)="increaseQty()"
+                      >
+                        <i class="fs-16 zmdi zmdi-plus"></i>
+                      </button>
+                    </div>
+
+                    <button
+                      type="button"
+                      class="flex-c-m stext-101 cl0 size-101 bg1 bor1 hov-btn1 p-lr-15 trans-04 border-0"
+                      (click)="addToCart()"
+                    >
+                      Add to cart
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex-w flex-m p-t-30">
+                <button
+                  type="button"
+                  class="fs-14 cl3 hov-cl1 trans-04 lh-10 p-lr-5 p-tb-2 m-r-16 bg-none border-0"
+                  [class.wish-active-detail]="wishlist.isInWishlist(product.id)"
+                  (click)="toggleWishlist()"
+                >
+                  <i class="zmdi zmdi-favorite m-r-6"></i>
+                  {{ wishlist.isInWishlist(product.id) ? 'Saved in Wishlist' : 'Add to Wishlist' }}
+                </button>
+
+                <a
+                  [routerLink]="['/product', product.id]"
+                  class="stext-104 cl1 hov-cl2 trans-04"
+                  (click)="ui.closeQuickView()"
+                >
+                  View Full Details &rarr;
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+}

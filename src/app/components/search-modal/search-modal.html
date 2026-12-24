@@ -1,0 +1,30 @@
+<div
+  class="modal-search-header flex-c-m trans-04"
+  [class.show-modal-search]="ui.isSearchOpen()"
+  (click)="ui.closeSearch()"
+>
+  <div class="container-search-header" (click)="$event.stopPropagation()">
+    <button
+      type="button"
+      class="flex-c-m btn-hide-modal-search trans-04"
+      aria-label="Close search"
+      (click)="ui.closeSearch()"
+    >
+      <img src="images/icons/icon-close2.png" alt="CLOSE" />
+    </button>
+
+    <form class="wrap-search-header flex-w p-l-15" (ngSubmit)="onSubmit()">
+      <button type="submit" class="flex-c-m trans-04" aria-label="Search">
+        <i class="zmdi zmdi-search"></i>
+      </button>
+      <input
+        class="plh3"
+        type="text"
+        name="search"
+        placeholder="Search products..."
+        [ngModel]="query()"
+        (ngModelChange)="query.set($event)"
+      />
+    </form>
+  </div>
+</div>

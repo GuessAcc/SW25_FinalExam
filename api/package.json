@@ -1,0 +1,23 @@
+{
+  "name": "cozastore-api",
+  "version": "1.0.0",
+  "description": "Coza Store REST API with interactive Swagger UI (OpenAPI 3.0)",
+  "main": "dist/server.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "dev": "tsc && node dist/server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "swagger-ui-express": "^5.0.1"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.10.0",
+    "@types/swagger-ui-express": "^4.1.7",
+    "typescript": "^5.7.2"
+  }
+}

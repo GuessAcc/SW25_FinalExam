@@ -1,0 +1,17 @@
+<app-header
+  [transparentOnTop]="isHomeRoute()"
+  [showSidebarIcon]="showSidebarIcon()"
+/>
+
+<app-cart-drawer />
+<app-search-modal />
+<app-sidebar-drawer />
+<app-quick-view-modal />
+
+<main>
+  <router-outlet />
+</main>
+
+<app-footer />
+<app-back-to-top />
+<app-toast />

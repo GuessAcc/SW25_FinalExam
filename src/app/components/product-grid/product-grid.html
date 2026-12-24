@@ -1,0 +1,226 @@
+<section class="bg0 p-t-23 p-b-140">
+  <div class="container">
+    @if (showHeading) {
+      <div class="p-b-10">
+        <h3 class="ltext-103 cl5">Product Overview</h3>
+      </div>
+    }
+
+    <div class="flex-w flex-sb-m p-b-52">
+      <div class="flex-w flex-l-m filter-tope-group m-tb-10">
+        @for (cat of categories; track cat.key) {
+          <button
+            type="button"
+            class="stext-106 cl6 hov1 bor3 trans-04 m-r-32 m-tb-5 bg-none border-top-0 border-left-0 border-right-0"
+            [class.how-active1]="category() === cat.key"
+            (click)="setCategory(cat.key)"
+          >
+            {{ cat.label }}
+          </button>
+        }
+      </div>
+
+      <div class="flex-w flex-c-m m-tb-10">
+        <button
+          type="button"
+          class="flex-c-m stext-106 cl6 size-104 bor4 pointer hov-btn3 trans-04 m-r-8 m-tb-4 bg0"
+          [class.show-filter]="showFilterPanel()"
+          (click)="toggleFilterPanel()"
+        >
+          <i class="icon-filter cl2 m-r-6 fs-15 trans-04 zmdi zmdi-filter-list"></i>
+          Filter
+        </button>
+
+        <button
+          type="button"
+          class="flex-c-m stext-106 cl6 size-105 bor4 pointer hov-btn3 trans-04 m-tb-4 bg0"
+          [class.show-search]="showSearchPanel()"
+          (click)="toggleSearchPanel()"
+        >
+          <i class="icon-search cl2 m-r-6 fs-15 trans-04 zmdi zmdi-search"></i>
+          Search
+        </button>
+      </div>
+
+      <!-- Search product -->
+      @if (showSearchPanel()) {
+        <div class="panel-search w-full p-t-10 p-b-15" style="display: block;">
+          <div class="bor8 dis-flex p-l-15">
+            <span class="size-113 flex-c-m fs-16 cl2">
+              <i class="zmdi zmdi-search"></i>
+            </span>
+
+            <input
+              class="mtext-107 cl2 size-114 plh2 p-r-15"
+              type="text"
+              name="search-product"
+              placeholder="Search products by name, category, color, or tag..."
+              [ngModel]="search()"
+              (ngModelChange)="search.set($event)"
+            />
+
+            @if (search()) {
+              <button
+                type="button"
+                class="size-113 flex-c-m fs-16 cl2 hov-cl1 trans-04 bg-none border-0"
+                aria-label="Clear search"
+                (click)="search.set('')"
+              >
+                <i class="zmdi zmdi-close"></i>
+              </button>
+            }
+          </div>
+        </div>
+      }
+
+      <!-- Filter panel -->
+      @if (showFilterPanel()) {
+        <div class="panel-filter w-full p-t-10" style="display: block;">
+          <div class="wrap-filter flex-w bg6 w-full p-lr-40 p-t-27 p-lr-15-sm">
+            <div class="filter-col1 p-r-15 p-b-27">
+              <div class="mtext-102 cl2 p-b-15">Sort By</div>
+
+              <ul>
+                @for (opt of sortOptions; track opt.key) {
+                  <li class="p-b-6">
+                    <button
+                      type="button"
+                      class="filter-link stext-106 trans-04 bg-none border-0 p-0"
+                      [class.filter-link-active]="sort() === opt.key"
+                      (click)="setSort(opt.key)"
+                    >
+                      {{ opt.label }}
+                    </button>
+                  </li>
+                }
+              </ul>
+            </div>
+
+            <div class="filter-col2 p-r-15 p-b-27">
+              <div class="mtext-102 cl2 p-b-15">Price</div>
+
+              <ul>
+                @for (opt of priceOptions; track opt.key) {
+                  <li class="p-b-6">
+                    <button
+                      type="button"
+                      class="filter-link stext-106 trans-04 bg-none border-0 p-0"
+                      [class.filter-link-active]="priceRange() === opt.key"
+                      (click)="setPriceRange(opt.key)"
+                    >
+                      {{ opt.label }}
+                    </button>
+                  </li>
+                }
+              </ul>
+            </div>
+
+            <div class="filter-col3 p-r-15 p-b-27">
+              <div class="mtext-102 cl2 p-b-15">Color</div>
+
+              <ul>
+                @for (c of colors; track c.name) {
+                  <li class="p-b-6">
+                    <span class="fs-15 lh-12 m-r-6" [style.color]="c.hex === '#ffffff' ? '#aaa' : c.hex">
+                      <i class="zmdi" [ngClass]="c.name === 'White' ? 'zmdi-circle-o' : 'zmdi-circle'"></i>
+                    </span>
+
+                    <button
+                      type="button"
+                      class="filter-link stext-106 trans-04 bg-none border-0 p-0"
+                      [class.filter-link-active]="color() === c.name"
+                      (click)="setColor(c.name)"
+                    >
+                      {{ c.name }}
+                    </button>
+                  </li>
+                }
+              </ul>
+            </div>
+
+            <div class="filter-col4 p-b-27">
+              <div class="mtext-102 cl2 p-b-15">Tags</div>
+
+              <div class="flex-w p-t-4 m-r--5">
+                @for (t of tags; track t) {
+                  <button
+                    type="button"
+                    class="flex-c-m stext-107 cl6 size-301 bor7 p-lr-15 hov-tag1 trans-04 m-r-5 m-b-5 bg-none"
+                    [class.tag-active]="tag() === t"
+                    (click)="setTag(t)"
+                  >
+                    {{ t }}
+                  </button>
+                }
+              </div>
+
+              @if (hasActiveFilters()) {
+                <button
+                  type="button"
+                  class="stext-106 cl1 hov-cl2 trans-04 bg-none border-0 p-0 m-t-16"
+                  (click)="resetFilters()"
+                >
+                  <i class="zmdi zmdi-refresh m-r-4"></i> Reset All Filters
+                </button>
+              }
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+
+    <!-- Active filter summary -->
+    @if (hasActiveFilters()) {
+      <div class="flex-w flex-sb-m p-b-24">
+        <span class="stext-102 cl6">
+          Showing {{ filteredProducts().length }} product{{ filteredProducts().length === 1 ? '' : 's' }}
+          @if (search()) { for "{{ search() }}" }
+        </span>
+        <button
+          type="button"
+          class="stext-106 cl1 hov-cl2 trans-04 bg-none border-0 p-0"
+          (click)="resetFilters()"
+        >
+          Clear filters
+        </button>
+      </div>
+    }
+
+    <!-- Product grid -->
+    @if (displayedProducts().length === 0) {
+      <div class="empty-state">
+        <i class="zmdi zmdi-search"></i>
+        <h4 class="mtext-105 cl2 p-b-10">No products found</h4>
+        <p class="stext-102 cl6 p-b-20">Try adjusting your category, price, color, or search terms.</p>
+        <button
+          type="button"
+          class="flex-c-m stext-101 cl0 size-103 bg1 bor1 hov-btn1 p-lr-15 trans-04 m-lr-auto border-0"
+          (click)="resetFilters()"
+        >
+          Reset Filters
+        </button>
+      </div>
+    } @else {
+      <div class="row">
+        @for (product of displayedProducts(); track product.id) {
+          <div class="col-sm-6 col-md-4 col-lg-3 p-b-35 product-grid-item">
+            <app-product-card [product]="product" />
+          </div>
+        }
+      </div>
+    }
+
+    <!-- Load more -->
+    @if (hasMore()) {
+      <div class="flex-c-m flex-w w-full p-t-45">
+        <button
+          type="button"
+          class="flex-c-m stext-101 cl5 size-103 bg2 bor1 hov-btn1 p-lr-15 trans-04 border-0"
+          (click)="loadMore()"
+        >
+          Load More ({{ filteredProducts().length - displayedProducts().length }} remaining)
+        </button>
+      </div>
+    }
+  </div>
+</section>

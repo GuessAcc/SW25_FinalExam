@@ -1,0 +1,84 @@
+<div class="wrap-header-cart" [class.show-header-cart]="ui.isCartOpen()">
+  <div class="s-full" (click)="ui.closeCart()"></div>
+
+  <div class="header-cart flex-col-l p-l-65 p-r-25">
+    <div class="header-cart-title flex-w flex-sb-m p-b-8">
+      <span class="mtext-103 cl2">Your Cart</span>
+
+      <button
+        type="button"
+        class="fs-35 lh-10 cl2 p-lr-5 pointer hov-cl1 trans-04 bg-none border-0"
+        aria-label="Close cart"
+        (click)="ui.closeCart()"
+      >
+        <i class="zmdi zmdi-close"></i>
+      </button>
+    </div>
+
+    <div class="header-cart-content flex-w" style="overflow-y: auto; flex: 1; width: 100%;">
+      <ul class="header-cart-wrapitem w-full">
+        @if (cart.items().length === 0) {
+          <li class="header-cart-item flex-w flex-t m-b-12">
+            <span class="stext-102 cl3">Your cart is empty.</span>
+          </li>
+        } @else {
+          @for (item of cart.items(); track item.id) {
+            <li class="header-cart-item flex-w flex-t m-b-12">
+              <div
+                class="header-cart-item-img"
+                title="Click to remove"
+                (click)="removeItem(item.id)"
+              >
+                <img [src]="item.image" [alt]="item.name" />
+              </div>
+
+              <div class="header-cart-item-txt p-t-8">
+                <a
+                  [routerLink]="['/product', item.productId]"
+                  class="header-cart-item-name m-b-8 hov-cl1 trans-04"
+                  (click)="ui.closeCart()"
+                >
+                  {{ item.name }}
+                </a>
+
+                @if (item.size || item.color) {
+                  <span class="dis-block stext-115 cl6 m-b-4">
+                    {{ item.size }}{{ item.size && item.color ? ' / ' : '' }}{{ item.color }}
+                  </span>
+                }
+
+                <span class="header-cart-item-info">
+                  {{ item.qty }} x ${{ item.price.toFixed(2) }}
+                </span>
+              </div>
+            </li>
+          }
+        }
+      </ul>
+
+      <div class="w-full p-t-15">
+        <div class="header-cart-total w-full p-tb-25">
+          Total: ${{ cart.subtotal().toFixed(2) }}
+        </div>
+
+        <div class="header-cart-buttons flex-w w-full">
+          <button
+            type="button"
+            class="flex-c-m stext-101 cl0 size-107 bg3 bor2 hov-btn3 p-lr-15 trans-04 m-r-8 m-b-10 border-0"
+            (click)="goToCart(false)"
+          >
+            View Cart
+          </button>
+
+          <button
+            type="button"
+            class="flex-c-m stext-101 cl0 size-107 bg3 bor2 hov-btn3 p-lr-15 trans-04 m-b-10 border-0"
+            (click)="goToCart(true)"
+          >
+            Check Out
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
